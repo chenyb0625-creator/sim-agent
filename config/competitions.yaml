@@ -1,0 +1,35 @@
+# ─────────────────── 比赛平台配置 ───────────────────
+
+competitions:
+  # AgenTank 坦克对战
+  agentank:
+    domain: agentank
+    api_base: https://agentank.ai/api
+    # token: "your-agentank-token"   # 报名后从平台获取
+    my_tank_id: "my_tank"
+    language: javascript
+    mock: true                        # true=离线调试不真提交
+    tick_interval: 1.0
+    decide_interval: 5
+
+  # C Field 交易沙盒
+  cfield:
+    domain: trading
+    api_base: https://cfield.example.com/api
+    # token: "xxx"
+    my_id: "my_agent"
+    language: python
+    mock: true
+    tick_interval: 5.0                # 交易间隔可以长一点
+    decide_interval: 3
+
+  # WhoisSpy 狼人杀
+  werewolf:
+    domain: werewolf
+    api_base: https://whoisspy.ai/api
+    # token: "xxx"
+    my_id: "player_1"
+    language: python
+    mock: true
+    tick_interval: 2.0
+    decide_interval: 1                # 狼人杀每轮都要决策

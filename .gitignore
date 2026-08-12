@@ -1,0 +1,18 @@
+# Runtime artifacts
+runtime/logs/
+runtime/snapshots/
+runtime/replays/
+runtime/*.jsonl
+
+# Config with secrets
+config/models.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/

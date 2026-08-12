@@ -1,0 +1,46 @@
+# ─────────────────── 模型后端配置 ───────────────────
+# sim-agent 支持 fallback 链：671B 繁忙 → 32B → ollama 14B
+#
+# 使用方法：
+#   1. 复制本文件为 models.yaml
+#   2. 填入你的 tsinghua_token（清华 madmodel 平台获取，有效期约 6 小时）
+#   3. models.yaml 已在 .gitignore 中，不会被提交
+
+# 清华 madmodel API token（JWT，有效期约 6 小时，过期需重新生成）
+tsinghua_token: <your_jwt_token_here>
+
+backends:
+  # 首选：671B（并发有限，繁忙时自动 fallback）
+  - name: tsinghua_671b
+    base_url: https://madmodel.cs.tsinghua.edu.cn/v1
+    model: DeepSeek-R1-671B
+    temperature: 0.6
+    max_tokens: 8192
+    timeout: 300
+    force_stream: true
+
+  # 回退 1：32B 蒸馏模型（并发能力好，推理质量也不错）
+  - name: tsinghua_32b
+    base_url: https://madmodel.cs.tsinghua.edu.cn/v1
+    model: DeepSeek-R1-Distill-32B
+    temperature: 0.6
+    max_tokens: 8192
+    timeout: 300
+    force_stream: true
+
+  # 回退 2：cyber 服务器 Ollama (SSH 隧道 127.0.0.1:11435)
+  # 需先建隧道: ssh -L 11435:localhost:11434 cyber
+  - name: ollama_local
+    base_url: http://127.0.0.1:11435/v1
+    api_key: ollama
+    model: qwen3-uncensored:14b
+    temperature: 0.9
+    max_tokens: 4096
+    timeout: 180
+    use_options: true
+
+# 默认 fallback 链顺序
+fallback_chain:
+  - tsinghua_671b
+  - tsinghua_32b
+  - ollama_local
